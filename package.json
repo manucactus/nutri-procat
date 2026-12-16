@@ -1,0 +1,13 @@
+{
+  "name": "nutri-procat",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Nutri-Procat — Seguimiento diario de porciones nutricionales con mascota reactiva",
+  "scripts": {
+    "install:all": "npm --prefix server install && npm --prefix client install",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "build": "npm --prefix client run build",
+    "start": "npm --prefix server run start"
+  }
+}

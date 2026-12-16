@@ -1,0 +1,18 @@
+[Unit]
+Description=Nutri-Procat — App web de seguimiento nutricional diario
+After=network.target
+
+[Service]
+Type=simple
+User=manuel
+Group=manuel
+WorkingDirectory=/home/manuel/Nutri-procat
+Environment=NODE_ENV=production
+ExecStart=/home/manuel/.local/bin/node --no-warnings /home/manuel/Nutri-procat/server/src/index.js
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
