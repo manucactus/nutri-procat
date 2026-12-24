@@ -1,6 +1,7 @@
 import React, { useCallback, useState } from 'react';
 import { Moon, Sun, User } from 'lucide-react';
 import BottomNav from './components/BottomNav.jsx';
+import FlowDotsBackground from './components/FlowDotsBackground.jsx';
 import { useAuth } from './context/AuthContext.jsx';
 import { useTheme } from './context/ThemeContext.jsx';
 import { assetUrl } from './lib/api.js';
@@ -30,28 +31,41 @@ export default function App() {
 
   if (loading) {
     return (
-      <div className="auth-page">
-        <div style={{ textAlign: 'center' }}>
-          <img
-            src={assetUrl('mascot/procat-happy.jpg?v=2')}
-            alt="Nutri-Procat"
-            className="auth-mascot"
-            style={{ width: 92, height: 92 }}
-          />
-          <div style={{ fontWeight: 900, fontSize: '1.05rem', color: 'var(--text-muted)' }}>
-            Cargando Nutri-Procat...
+      <>
+        <FlowDotsBackground />
+        <div className="auth-page">
+          <div style={{ textAlign: 'center' }}>
+            <img
+              src={assetUrl('mascot/procat-happy.jpg?v=2')}
+              alt="Nutri-Procat"
+              className="auth-mascot"
+              style={{ width: 92, height: 92 }}
+            />
+            <div style={{ fontWeight: 900, fontSize: '1.05rem', color: 'var(--text-muted)' }}>
+              Cargando Nutri-Procat...
+            </div>
           </div>
         </div>
-      </div>
+      </>
     );
   }
 
   if (!user) {
-    return <LoginPage />;
+    return (
+      <>
+        <FlowDotsBackground />
+        <LoginPage />
+      </>
+    );
   }
 
   if (user.mustChangePassword) {
-    return <ForcePasswordPage />;
+    return (
+      <>
+        <FlowDotsBackground />
+        <ForcePasswordPage />
+      </>
+    );
   }
 
   function handleJumpToDate(dateStr) {
@@ -64,7 +78,9 @@ export default function App() {
   }
 
   return (
-    <div className="app-shell">
+    <>
+      <FlowDotsBackground />
+      <div className="app-shell">
       <header className="top-header">
         <div className="top-header-inner">
           <div
@@ -131,6 +147,7 @@ export default function App() {
       />
 
       {toast && <div className="toast" role="status">{toast}</div>}
-    </div>
+      </div>
+    </>
   );
 }

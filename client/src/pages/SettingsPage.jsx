@@ -51,7 +51,7 @@ const MEAL_NAME_SUGGESTIONS = [
 
 export default function SettingsPage({ showToast }) {
   const { user, logout } = useAuth();
-  const { theme, colorMode, portionStep, updatePreferences } = useTheme();
+  const { theme, colorMode, portionStep, bgPrefs, updatePreferences, updateBgPrefs } = useTheme();
 
   const [nutrients, setNutrients] = useState([]);
   const [meals, setMeals] = useState([]);
@@ -558,7 +558,7 @@ export default function SettingsPage({ showToast }) {
               marginTop: 14,
               padding: 12,
               borderRadius: 16,
-              background: 'var(--bg)',
+              background: 'var(--nested-glass)',
               border: '1px solid var(--border)',
             }}
           >
@@ -645,7 +645,7 @@ export default function SettingsPage({ showToast }) {
                   gap: 10,
                   padding: '10px 12px',
                   borderRadius: 16,
-                  background: 'var(--bg)',
+                  background: 'var(--nested-glass)',
                   border: '1px solid var(--border)',
                 }}
               >
@@ -744,7 +744,7 @@ export default function SettingsPage({ showToast }) {
                         opacity: 0.78,
                         padding: '1px 6px',
                         borderRadius: 999,
-                        background: 'var(--bg-elevated)',
+                        background: 'var(--nested-glass)',
                       }}
                     >
                       {getImportanceLabel(tpl.importance)}
@@ -811,6 +811,56 @@ export default function SettingsPage({ showToast }) {
                   </div>
                 </button>
               ))}
+            </div>
+          </div>
+
+          <div>
+            <div style={{ fontSize: '0.82rem', fontWeight: 800, color: 'var(--text-muted)', marginBottom: 8 }}>
+              Fondo animado (Ondas topográficas punteadas)
+            </div>
+            <div className="section-stack" style={{ gap: 10 }}>
+              <div className="bg-toggle-row">
+                <div>
+                  <div style={{ fontWeight: 900, fontSize: '0.9rem' }}>Efecto de ondas interactivas</div>
+                  <div style={{ fontSize: '0.74rem', fontWeight: 700, color: 'var(--text-muted)' }}>
+                    Puntuado multicolor adaptado a tu tema (se pausa en segundo plano)
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={bgPrefs.enabled}
+                  aria-label="Activar o desactivar fondo animado"
+                  className={`toggle-switch ${bgPrefs.enabled ? 'is-on' : ''}`}
+                  onClick={() => updateBgPrefs({ enabled: !bgPrefs.enabled })}
+                >
+                  <span className="toggle-switch-knob" />
+                </button>
+              </div>
+
+              {bgPrefs.enabled && (
+                <div>
+                  <div style={{ fontSize: '0.76rem', fontWeight: 800, color: 'var(--text-muted)', marginBottom: 6 }}>
+                    Intensidad visual del fondo
+                  </div>
+                  <div className="mode-pills">
+                    {[
+                      { value: 0.65, label: 'Sutil' },
+                      { value: 1.0, label: 'Normal' },
+                      { value: 1.35, label: 'Vibrante' },
+                    ].map((opt) => (
+                      <button
+                        key={opt.label}
+                        type="button"
+                        className={`mode-pill ${Math.abs(bgPrefs.intensity - opt.value) < 0.1 ? 'active' : ''}`}
+                        onClick={() => updateBgPrefs({ intensity: opt.value })}
+                      >
+                        {opt.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
           </div>
 
@@ -1138,7 +1188,7 @@ export default function SettingsPage({ showToast }) {
                       justifyContent: 'space-between',
                       padding: '8px 10px',
                       borderRadius: 12,
-                      background: qty > 0 ? colorObj.soft : 'var(--bg)',
+                      background: qty > 0 ? colorObj.soft : 'var(--nested-glass)',
                       border: `1px solid ${qty > 0 ? `${colorObj.hex}44` : 'var(--border)'}`,
                     }}
                   >
@@ -1180,7 +1230,7 @@ export default function SettingsPage({ showToast }) {
             style={{
               padding: 12,
               borderRadius: 14,
-              background: 'var(--bg)',
+              background: 'var(--nested-glass)',
               border: '1px solid var(--border)',
             }}
           >

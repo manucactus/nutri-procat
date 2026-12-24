@@ -201,11 +201,12 @@ export default function DashboardPage({ selectedDate, onChangeDate, showToast })
         style={{
           display: 'inline-flex',
           alignItems: 'center',
+          alignSelf: 'flex-end',
           gap: 6,
           fontSize: '0.78rem',
           fontWeight: 800,
           color: 'var(--text-muted)',
-          paddingLeft: 4,
+          paddingRight: 4,
         }}
       >
         <Hand size={14} />

@@ -154,7 +154,7 @@ export default function CalendarPage({ onJumpToDate, showToast }) {
             <div className="stat-label">Perfectos (&gt;95%)</div>
           </div>
           <div className="stat-box">
-            <div className="stat-value" style={{ color: '#10b981' }}>
+            <div className="stat-value" style={{ color: 'var(--success)' }}>
               {monthData.completedDays ?? 0}
             </div>
             <div className="stat-label">Cumplidos (75–95%)</div>
@@ -220,7 +220,7 @@ export default function CalendarPage({ onJumpToDate, showToast }) {
             <span
               className="legend-dot"
               style={{
-                background: 'linear-gradient(135deg, #10b981, #f59e0b)',
+                background: 'linear-gradient(135deg, var(--success), #f59e0b)',
                 display: 'inline-flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -232,7 +232,7 @@ export default function CalendarPage({ onJumpToDate, showToast }) {
             Perfecto (&gt;95%)
           </span>
           <span className="legend-item">
-            <span className="legend-dot" style={{ background: '#10b981' }} />
+            <span className="legend-dot" style={{ background: 'var(--success)' }} />
             Cumplido (75–95%)
           </span>
           <span className="legend-item">

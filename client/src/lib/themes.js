@@ -2,9 +2,9 @@ export const THEMES = [
   {
     id: 'matcha',
     name: 'Matcha Fresco',
-    description: 'Verde menta natural inspirado en Procat',
-    swatch: '#10b981',
-    swatch2: '#34d399',
+    description: 'Verde matcha luminoso inspirado en Procat',
+    swatch: '#68b522',
+    swatch2: '#a8d92e',
   },
   {
     id: 'sakura',

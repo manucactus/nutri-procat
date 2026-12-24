@@ -17,7 +17,7 @@ const MOOD_BADGE_CLASS = {
 
 const MOOD_BAR_COLOR = {
   angry: '#ef4444',
-  happy: '#10b981',
+  happy: 'var(--success)',
   ecstatic: '#f59e0b',
 };
 

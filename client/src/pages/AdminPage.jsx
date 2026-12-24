@@ -168,7 +168,7 @@ export default function AdminPage({ showToast }) {
       {pendingRequests.length > 0 && (
         <section
           className="card"
-          style={{ borderColor: 'rgba(245, 158, 11, 0.5)', background: 'var(--bg-elevated)' }}
+          style={{ borderColor: 'rgba(245, 158, 11, 0.5)' }}
         >
           <h2 className="card-title">
             <BellRing size={18} style={{ color: '#f59e0b' }} />
@@ -271,7 +271,7 @@ export default function AdminPage({ showToast }) {
                 style={{
                   padding: '12px 14px',
                   borderRadius: 16,
-                  background: 'var(--bg)',
+                  background: 'var(--nested-glass)',
                   border: '1px solid var(--border)',
                   display: 'flex',
                   alignItems: 'center',
@@ -444,7 +444,7 @@ export default function AdminPage({ showToast }) {
             style={{
               padding: 14,
               borderRadius: 14,
-              background: 'var(--bg)',
+              background: 'var(--nested-glass)',
               border: '1.5px dashed var(--accent)',
               display: 'flex',
               alignItems: 'center',

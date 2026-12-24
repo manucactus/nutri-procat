@@ -207,7 +207,7 @@ export default function DailyTipsCard({ insights = [] }) {
                   ? '1px solid rgba(239, 68, 68, 0.3)'
                   : currentInsight.type === 'deficit'
                   ? '1px solid rgba(245, 158, 11, 0.35)'
-                  : '1px solid rgba(16, 185, 129, 0.32)',
+                  : '1px solid color-mix(in srgb, var(--success) 36%, transparent)',
             }}
           >
             <div
@@ -246,7 +246,7 @@ export default function DailyTipsCard({ insights = [] }) {
           style={{
             padding: '12px 13px',
             borderRadius: 16,
-            background: 'var(--bg)',
+            background: 'var(--nested-glass)',
             border: '1px solid var(--border)',
           }}
         >
